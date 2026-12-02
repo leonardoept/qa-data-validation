@@ -1,5 +1,5 @@
 -- =============================================================
--- Ejercicio 9a: Movimientos faltantes en el core
+-- Validación 2: Movimientos faltantes en el core
 -- Objetivo:  listar los movimientos que vinieron en el archivo
 --            batch pero NO se cargaron en el core.
 -- Riesgo:    un movimiento que no se procesa deja el saldo del

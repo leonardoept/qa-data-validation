@@ -19,10 +19,10 @@ Contar registros no alcanza para conciliar: hay que bajar al detalle.
 
 | Archivo | Qué valida | Defecto encontrado |
 | --- | --- | --- |
-| `08_conciliacion_totales.sql` | Cantidad y suma de montos entre batch y core | Misma cantidad, distinto total (diferencia de 20.500) |
-| `09a_movimientos_faltantes.sql` | Movimientos del batch que no llegaron al core | 1005: débito de -8.000 sin aplicar |
-| `09b_movimientos_duplicados.sql` | Movimientos cargados más de una vez en el core | 1003: débito de -15.000 aplicado 2 veces |
-| `09c_montos_distintos.sql` | Movimientos con monto diferente entre batch y core | 1004: 15.000 en el batch, 1.500 en el core |
+| `01_conciliacion_totales.sql` | Cantidad y suma de montos entre batch y core | Misma cantidad, distinto total (diferencia de 20.500) |
+| `02_movimientos_faltantes.sql` | Movimientos del batch que no llegaron al core | 1005: débito de -8.000 sin aplicar |
+| `03_movimientos_duplicados.sql` | Movimientos cargados más de una vez en el core | 1003: débito de -15.000 aplicado 2 veces |
+| `04_montos_distintos.sql` | Movimientos con monto diferente entre batch y core | 1004: 15.000 en el batch, 1.500 en el core |
 
 Los tres defectos explican toda la diferencia: +8.000 − 15.000 − 13.500 = **−20.500**.
 
@@ -39,22 +39,24 @@ Cada consulta tiene un encabezado con su **objetivo**, el **riesgo de negocio** 
 2. Ejecutá `sql/00_setup.sql` para crear las tablas y los datos.
 3. Ejecutá cada consulta de la carpeta `sql/`.
 
+El CI de GitHub Actions ejecuta todos los scripts en un SQL Server 2022 real y falla si alguno tiene errores.
+
 ## 📁 Estructura
 
 ```
 sql/
 ├── 00_setup.sql                    # tablas y datos ficticios
-├── 08_conciliacion_totales.sql
-├── 09a_movimientos_faltantes.sql
-├── 09b_movimientos_duplicados.sql
-└── 09c_montos_distintos.sql
+├── 01_conciliacion_totales.sql
+├── 02_movimientos_faltantes.sql
+├── 03_movimientos_duplicados.sql
+└── 04_montos_distintos.sql
+.github/workflows/sql.yml       # CI: ejecuta los scripts sobre SQL Server 2022 en cada push
 ```
 
 ## 🔜 Próximos pasos
 
 - Más validaciones: cuentas con saldo negativo, transferencias a cuentas inexistentes o cerradas.
 - Base en Docker y tests automatizados con Python + Pytest que corran estas validaciones.
-- CI con GitHub Actions.
 
 ## 👤 Autor
 

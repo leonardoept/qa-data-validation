@@ -1,0 +1,48 @@
+# CI: ejecuta el setup y cada validación sobre SQL Server 2022.
+# Falla si algún script tiene errores (sqlcmd -b).
+name: SQL
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "Test#Passw0rd123"
+        ports:
+          - 1433:1433
+
+    env:
+      SA_PASSWORD: "Test#Passw0rd123"
+
+    steps:
+      - name: Descargar el código del repo
+        uses: actions/checkout@v4
+
+      - name: Esperar a que SQL Server esté listo
+        run: |
+          CID=$(docker ps -qf "ancestor=mcr.microsoft.com/mssql/server:2022-latest")
+          for i in $(seq 1 30); do
+            if docker exec "$CID" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$SA_PASSWORD" -Q "SELECT 1" >/dev/null 2>&1; then
+              echo "SQL Server listo"; exit 0
+            fi
+            sleep 2
+          done
+          echo "SQL Server no respondió"; exit 1
+
+      - name: Crear datos de prueba y ejecutar las validaciones
+        run: |
+          CID=$(docker ps -qf "ancestor=mcr.microsoft.com/mssql/server:2022-latest")
+          for f in sql/00_setup.sql sql/0[1-4]_*.sql; do
+            echo "== $f"
+            docker exec -i "$CID" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$SA_PASSWORD" -b -i /dev/stdin < "$f"
+          done

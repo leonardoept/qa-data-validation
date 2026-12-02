@@ -1,5 +1,5 @@
 -- =============================================================
--- Ejercicio 9c: Movimientos con monto distinto
+-- Validación 4: Movimientos con monto distinto
 -- Objetivo:  detectar movimientos que están en batch y core pero
 --            con monto diferente.
 -- Riesgo:    el cliente ve un importe que no corresponde (error de

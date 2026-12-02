@@ -1,5 +1,5 @@
 -- =============================================================
--- Ejercicio 8: Conciliación de totales (batch vs core)
+-- Validación 1: Conciliación de totales (batch vs core)
 -- Objetivo:  comparar cantidad de registros y suma de montos entre
 --            el archivo batch recibido y lo cargado en el core.
 -- Riesgo:    si el core no refleja el batch, los saldos de los

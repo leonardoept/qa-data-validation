@@ -1,5 +1,5 @@
 -- =============================================================
--- Ejercicio 9b: Movimientos duplicados en el core
+-- Validación 3: Movimientos duplicados en el core
 -- Objetivo:  detectar movimientos cargados más de una vez en el core.
 -- Riesgo:    un duplicado aplica dos veces el mismo débito o crédito:
 --            el cliente pierde (o gana) plata que no corresponde.
