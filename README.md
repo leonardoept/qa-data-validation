@@ -62,13 +62,29 @@ Los tres defectos explican toda la diferencia: +8.000 − 15.000 − 13.500 = **
 - `GROUP BY` + `HAVING`, `COUNT`, `SUM`, `AVG`
 - `CASE`, `BETWEEN`, `ORDER BY`
 - Subconsultas y `ROW_NUMBER() OVER (PARTITION BY ...)`
+- Docker y Docker Compose (healthcheck, volúmenes, servicios dependientes)
 - GitHub Actions (CI)
 
 ## ▶️ Cómo ejecutarlo
 
+### Opción 1: con Docker (recomendada)
+
+Requisito: tener [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado y abierto.
+
+```bash
+docker compose up --abort-on-container-exit --exit-code-from validaciones
+docker compose down
+```
+
+El primer comando levanta un **SQL Server 2022** en un contenedor, espera a que esté listo (healthcheck), ejecuta los 16 scripts en orden y muestra los resultados. Si algún script falla, el comando devuelve error. El segundo comando borra los contenedores, así la próxima ejecución arranca de cero.
+
+### Opción 2: en un editor online
+
 1. Abrí un editor de SQL Server (por ejemplo, OneCompiler en modo SQL Server, o SQL Server Management Studio).
 2. Ejecutá `sql/00_setup.sql` para crear las tablas y los datos.
 3. Ejecutá cada consulta de la carpeta `sql/`.
+
+### En CI
 
 El CI de GitHub Actions ejecuta todos los scripts en un SQL Server 2022 real en cada push, y falla si alguno tiene errores.
 
@@ -94,11 +110,11 @@ sql/
 ├── 15_montos_sobre_promedio.sql
 └── 16_duplicados_row_number.sql
 .github/workflows/sql.yml                     # CI: ejecuta los scripts sobre SQL Server 2022
+docker-compose.yml                            # entorno local: SQL Server + validaciones en un comando
 ```
 
 ## 🔜 Próximos pasos
 
-- Base en Docker para levantar el entorno con un solo comando.
 - Tests automatizados con Python + Pytest que ejecuten estas validaciones y verifiquen los resultados esperados.
 
 ## 👤 Autor
